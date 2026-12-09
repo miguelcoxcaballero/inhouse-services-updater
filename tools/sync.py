@@ -19,6 +19,7 @@ APPS = {
     'read': ('inhouse-read', 'Inhouse Read'),
     'learn': ('inhouselearn', 'Inhouse Learn'),
     'paellas': ('paellas', 'Paellas'),
+    'timer': ('inhouse-timer', 'Inhouse Timer'),
 }
 POLICY = '''# Inhouse services updater — mandatory shared updater policy
 
@@ -63,10 +64,11 @@ def sync(app, destination):
     for document in ('AGENTS.md', 'README.md', 'FROZEN_INSTALLER.md', 'docs/PROTOCOL.md', 'docs/PROVENANCE.md'):
         copy(document, 'vendor/inhouse-services-updater/' + document)
     # Native hosts (NativeUpdates + UpdateActivity) read bundled web assets and config.json.
-    native_java = {'photos': 'mobile/android/app/src/main/java', 'learn': 'android/app/src/main/java'}
-    if app in ('youtube', 'instagram', 'photos', 'learn'):
+    native_java = {'photos': 'mobile/android/app/src/main/java', 'learn': 'android/app/src/main/java', 'timer': 'android/app/src/main/java'}
+    if app in ('youtube', 'instagram', 'photos', 'learn', 'timer'):
         assets = {'photos': 'mobile/android/app/src/main/assets/updates',
-                  'learn': 'android/app/src/main/assets/updates'}.get(app, 'app/assets/updates')
+                  'learn': 'android/app/src/main/assets/updates',
+                  'timer': 'android/app/src/main/assets/updates'}.get(app, 'app/assets/updates')
         for source in sorted((ROOT / 'web').glob('*')):
             copy(source.relative_to(ROOT).as_posix(), assets + '/' + source.name)
         config = {'appId': app, 'appName': name, 'repository': 'miguelcoxcaballero/' + slug}
